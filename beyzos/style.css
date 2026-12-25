@@ -42,6 +42,19 @@ body {
   display: none !important;
 }
 
+/* iOS Safari'nin arka plan sesini durdurmaması için display:none yerine 2x2px görünmez alan */
+.yt-audio-host {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  width: 2px;
+  height: 2px;
+  opacity: 0.001;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
 /* ── TAM EKRAN THREE.JS CANVAS ── */
 #scene-canvas {
   position: fixed;

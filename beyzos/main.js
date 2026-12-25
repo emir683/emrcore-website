@@ -187,9 +187,9 @@ function syncSoundIcon(muted) {
   iconSoundOff.classList.toggle('hidden', !muted);
 }
 
-startBtn?.addEventListener('click', async () => {
+startBtn?.addEventListener('click', () => {
   introOverlay.classList.add('fade-out');
-  await audio.start();
+  audio.start();
   syncSoundIcon(false);
   audio.playSparkleChime();
   floatingPetals.triggerBurst(new THREE.Vector3(0, 0.55, 0));
@@ -230,6 +230,7 @@ replayBtn?.addEventListener('click', () => {
 // ── DOKUNMATİK & FARE İLE 360° BUKET ÇEVİRME + YAPRAK UÇURMA ──
 function onPointerDown(e) {
   if (!introOverlay.classList.contains('fade-out')) return;
+  audio.ensurePlaybackOnGesture();
   // Kart veya buton üstündeyse sürüklemeyi engelle
   if (e.target && e.target.closest && e.target.closest('button, .story-card, .top-hud, .progress-rail, .inspect-bar')) {
     return;
