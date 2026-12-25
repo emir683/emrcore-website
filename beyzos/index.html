@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>İyi Ki Doğdun, Beyzoşum 🤍</title>
+  <meta property="og:title" content="İyi Ki Doğdun, Beyzoşum 🤍" />
+  <meta property="og:description" content="Beyaz lilyumlar, güller ve kalbimden geçen birkaç satır…" />
+  <meta property="og:url" content="https://emrcore.com/beyzos/" />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.170.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Sabit Tam Ekran Three.js 3D Sahnesi -->
+  <canvas id="scene-canvas" aria-label="Etkileşimli 3D beyaz lilyum ve gül buketi sahnesi"></canvas>
+
+  <!-- Açılış Perdesi (Mobil ses izni & romantik giriş) -->
+  <div id="intro-overlay" class="intro-overlay" role="dialog" aria-modal="true">
+    <div class="intro-inner">
+      <div class="intro-emblem" aria-hidden="true">
+        <span class="emblem-ring"></span>
+        <span class="emblem-dot"></span>
+      </div>
+      <p class="intro-kicker">SENİN İÇİN HAZIRLANDI</p>
+      <h1 class="intro-title">İyi Ki Doğdun,<br /><em>Beyzoşum</em></h1>
+      <p class="intro-sub">Beyaz lilyumlar, güller ve kalbimden geçen birkaç satır…</p>
+      <button id="start-btn" class="start-btn" type="button">
+        <span>Dokun &amp; Başla</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14M13 5l7 7-7 7" />
+        </svg>
+      </button>
+      <p class="intro-note">Sesi açarak ve yavaşça kaydırarak oku</p>
+    </div>
+  </div>
+
+  <!-- Üst Sabit Minimal HUD -->
+  <header class="top-hud" aria-label="Sayfa kontrolleri">
+    <div class="chapter-pill" id="chapter-pill">
+      <span class="chapter-dot"></span>
+      <span id="chapter-label">Aşk Bahçem</span>
+    </div>
+    <button id="sound-toggle" class="icon-pill" type="button" aria-label="Müziği aç veya kapat" title="Müzik">
+      <svg id="icon-sound-on" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+      </svg>
+      <svg id="icon-sound-off" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+        <line x1="23" y1="9" x2="17" y2="15" />
+        <line x1="17" y1="9" x2="23" y2="15" />
+      </svg>
+    </button>
+  </header>
+
+  <!-- Sağ Kenar İnce Hikaye İlerleme Çizgisi -->
+  <nav class="progress-rail" aria-label="Hikaye bölümleri">
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+    <div class="progress-dots" id="progress-dots">
+      <button class="p-dot active" data-section="0" aria-label="Buket"></button>
+      <button class="p-dot" data-section="1" aria-label="Ayım ve Güneşim"></button>
+      <button class="p-dot" data-section="2" aria-label="Küçük Beyzoş"></button>
+      <button class="p-dot" data-section="3" aria-label="Pasta Şemsiyeleri"></button>
+      <button class="p-dot" data-section="4" aria-label="Narinlik ve Azim"></button>
+      <button class="p-dot" data-section="5" aria-label="Deniz ve Gökyüzü"></button>
+      <button class="p-dot" data-section="6" aria-label="Aşk Bahçem"></button>
+    </div>
+  </nav>
+
+  <!-- Kaydırılabilir Hikaye Akışı -->
+  <main id="story-container" class="story-container">
+    <!-- BÖLÜM 0: HERO BEYAZ BUKET -->
+    <section class="story-section section-hero" data-chapter="0" data-label="Beyaz Buket">
+      <div class="hero-top-copy">
+        <span class="eyebrow">BEYAZ LİLYUMLAR &amp; GÜLLER</span>
+        <h1 class="hero-title">İyi Ki Doğdun, <em>Sevgilim</em></h1>
+      </div>
+      <div class="hero-bottom-copy">
+        <p class="touch-hint" id="hero-hint">Buketi parmağınla çevirebilir, dokunup yaprakları uçurabilirsin</p>
+        <div class="scroll-cue" aria-hidden="true">
+          <span>Aşağı kaydır</span>
+          <div class="scroll-line"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BÖLÜM 1: GECELERİ AYIM, GÜNDÜZLERİ GÜNEŞİM -->
+    <section class="story-section" data-chapter="1" data-label="Ayım & Güneşim">
+      <article class="story-card align-bottom">
+        <span class="card-tag">01 · GECELERİ AYIM, GÜNDÜZLERİ GÜNEŞİM</span>
+        <p class="story-lead">
+          Canım sevgilim, benim bir tanem…
+          <em>Geceleri ayım, gündüzleri güneşim, gözbebeğim.</em>
+        </p>
+        <p class="story-body">
+          Yine iyi ki doğduğun, yine iyikilerin en iyikisi olduğun, yine benim neşe kaynağım olduğun bir gün.
+        </p>
+      </article>
+    </section>
+
+    <!-- BÖLÜM 2: KÜÇÜK BEYZOŞ -->
+    <section class="story-section" data-chapter="2" data-label="Küçük Beyzoş">
+      <article class="story-card align-bottom">
+        <span class="card-tag">02 · KÜÇÜK BEYZOŞ</span>
+        <p class="story-lead">
+          Küçük Beyzoş’u belki gerçekte görmedim ama gözlerine bakınca hâlâ o derinliklerde bir yerde bana <em>o tatlı gülüşü</em> atmaya devam ediyor.
+        </p>
+        <p class="story-body">
+          Her geçen yıl daha çok tanıyorum onu; tanıdıkça da daha çok seviyorum.
+        </p>
+      </article>
+    </section>
+
+    <!-- BÖLÜM 3: PASTA ŞEMSİYELERİ -->
+    <section class="story-section" data-chapter="3" data-label="Pasta Şemsiyeleri">
+      <article class="story-card align-bottom">
+        <span class="card-tag">03 · PASTA ŞEMSİYELERİ</span>
+        <p class="story-lead">
+          Mesela <em>pasta şemsiyelerini</em> görünce ağladığını bugün öğrendim.
+        </p>
+        <p class="story-body">
+          Ona onu çok sevdiğimi söyle; hiç gitmesin içinden… Hep benle kalsın, hep bizle kalsın.
+        </p>
+      </article>
+    </section>
+
+    <!-- BÖLÜM 4: BENİM BEYZOŞ'UM — AZİM, SEVGİ, NARİNLİK -->
+    <section class="story-section" data-chapter="4" data-label="Narinliğin & Azmin">
+      <article class="story-card align-bottom">
+        <span class="card-tag">04 · BENİM BEYZOŞ’UM</span>
+        <p class="story-lead">
+          Bir de benim Beyzoş’um var tabii. Onu da her geçen yıl daha çok tanıyor ve daha çok seviyorum.
+        </p>
+        <p class="story-body">
+          İçindeki o azmi omzumdaki yüklere destek oluyor; o sevgisi beni benden alıyor, bazen şımartıyor. O duygusallığı beni kendine daha çok aşık ediyor, <em>narinliği</em> beni benden alıyor.
+        </p>
+      </article>
+    </section>
+
+    <!-- BÖLÜM 5: GÖZLERİ — SONSUZ DENİZ & GÖKYÜZÜ -->
+    <section class="story-section" data-chapter="5" data-label="Deniz & Gökyüzü">
+      <article class="story-card align-bottom">
+        <span class="card-tag">05 · HUZUR KAYNAĞIM</span>
+        <p class="story-lead">
+          Gözleri mi? Gözleri benim huzur kaynağım.
+        </p>
+        <p class="story-body">
+          Onlara bakınca sonu olmayan bir manzara; <em>sanki bir deniz, sanki bir gökyüzü…</em> Her bakışımda ayrı bir güzel, ayrı bir eşsiz.
+        </p>
+      </article>
+    </section>
+
+    <!-- BÖLÜM 6: FİNAL — AŞK BAHÇEM (TAM ETKİLEŞİMLİ BUKET) -->
+    <section class="story-section section-finale" data-chapter="6" data-label="Aşk Bahçem">
+      <div class="finale-top-spacer"></div>
+      <article class="story-card finale-card">
+        <span class="card-tag">06 · İYİ Kİ DOĞDUN</span>
+        <p class="story-lead">
+          Düşündüm de aslında bugün <em>benim doğum günüm;</em> çünkü bugün beni ben eden, her şeyim olan kadınımın doğum günü.
+        </p>
+        <h2 class="finale-signature">
+          Doğum günün kutlu olsun <em>aşk bahçem</em>,<br />seni çok seviyorum.
+        </h2>
+
+        <div class="finale-actions">
+          <button id="petals-btn" class="action-btn primary" type="button">
+            <span>Yaprakları Uçur</span>
+            <span aria-hidden="true">✦</span>
+          </button>
+          <button id="inspect-btn" class="action-btn secondary" type="button">
+            <span>Buketi Yakından Gör</span>
+          </button>
+          <button id="replay-btn" class="action-btn ghost" type="button">
+            <span>Başa Dön</span>
+          </button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <!-- Buketi Yakından İnceleme Modu Alt Çubuğu -->
+  <div id="inspect-bar" class="inspect-bar hidden" aria-live="polite">
+    <span>360° çevirmek için sürükle · yaprak için dokun</span>
+    <button id="exit-inspect-btn" class="inspect-close" type="button">Mesaja Dön</button>
+  </div>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
