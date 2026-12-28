@@ -1,0 +1,49 @@
+{
+  "entries": [
+    {
+      "date": "2026-12-28",
+      "timezone": "Europe/Istanbul",
+      "topic_category": "Avans/Hakediş/Ay Sonu Raporları",
+      "angle": "Aralık Ay Sonu Özel — Hesap kavgasına son: avans otomatik düşer, yemek/yakıt/mesai tek dokunuşla PDF & WhatsApp raporuna dönüşür.",
+      "hook": "Ay sonu geldi... Yine hesap kavgası?",
+      "script": [
+        { "time": "0.0-3.2s", "visual": "Kağıt puantaj defteri taraması", "text": "Ay sonu geldi... Yine hesap kavgası? (Eksik gün · Unutulan avans · Kayıp fiş)" },
+        { "time": "3.2-8.4s", "visual": "Gerçek uygulama ekranı: Ahmet Yılmaz Hakediş & Avans", "text": "Hakediş net. Avans anında düşer. 19T·4Y·1M · 78.750₺ Hakediş · -10.000₺ Avans · 68.750₺ Kalan Net." },
+        { "time": "8.4-13.6s", "visual": "Gerçek Ay Sonu Raporu + Üretilen PDF tablosu", "text": "Yakıt, yemek, mesai... 3 saniyede PDF'te. WhatsApp / SMS tek dokunuş paylaş." },
+        { "time": "13.6-16.8s", "visual": "Kağıt defter vs ŞPD kıyaslama kartları", "text": "Defterde 2 saat, ŞPD'de 3 saniye. Otomatik hakediş, avans & gider düşümü, kurumsal PDF." },
+        { "time": "16.8-20.0s", "visual": "Uygulama ikonu & CTA kapanış", "text": "Yeni yıla temiz hesapla gir ustam. Ücretsiz indir: emrcore.com/indir" }
+      ],
+      "caption": "Ay sonu geldi ustam, yine defter başında 'benim günüm eksik yazılmış, avansı ne zaman aldım?' kavgası mı? 😩\n\nŞantiye Puantaj Defteri (ŞPD) ile tam/yarım gün, mesai, avans, yemek ve yakıt fişleri otomatik toplanır. Kalan net alacak tek ekranda çıkar; 3 saniyede PDF rapor olarak WhatsApp'tan gider.\n\nDefterde 2 saat, ŞPD'de 3 saniye. Yeni yıla temiz hesapla gir!\n\nÜcretsiz indir (iOS & Android): emrcore.com/indir\n\n#şantiye #puantaj #inşaat #ustabaşı #kalfa #hakediş #taşeron #müteahhit #şantiyeşefi #inşaatmühendisi #yapı #şantiyepuantajdefteri #emrcore",
+      "hashtags": [
+        "#şantiye",
+        "#puantaj",
+        "#inşaat",
+        "#ustabaşı",
+        "#kalfa",
+        "#hakediş",
+        "#taşeron",
+        "#müteahhit",
+        "#şantiyeşefi",
+        "#inşaatmühendisi",
+        "#yapı",
+        "#şantiyepuantajdefteri",
+        "#emrcore"
+      ],
+      "cta": "emrcore.com/indir",
+      "media": {
+        "reel_url": "https://emrcore.com/social/2026-12-28/reel.mp4",
+        "story1_url": "https://emrcore.com/social/2026-12-28/story1.jpg",
+        "story2_url": "https://emrcore.com/social/2026-12-28/story2.jpg",
+        "ad_draft": "social/2026-12-28/ad_draft.md"
+      },
+      "publish_status": {
+        "instagram_reel": { "status": "awaiting_confirmation", "account": "@emr.core", "id": null, "url": null },
+        "instagram_story1": { "status": "awaiting_confirmation", "account": "@emr.core", "id": null },
+        "instagram_story2": { "status": "awaiting_confirmation", "account": "@emr.core", "id": null },
+        "facebook_video": { "status": "awaiting_confirmation", "page": "EmrCore", "id": null, "url": null },
+        "facebook_photo": { "status": "awaiting_confirmation", "page": "EmrCore", "id": null, "url": null },
+        "tiktok_buffer": { "status": "skipped_no_connected_channel", "note": "Buffer organizasyonunda (My organization) bağlı TikTok kanalı henüz yok." }
+      }
+    }
+  ]
+}
