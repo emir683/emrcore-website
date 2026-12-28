@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { createStudioEnvironment } from './textures.js';
 import { createWhiteBouquet, createFloatingPetalsSystem } from './bouquet.js';
 import {
   createStarfieldBackdrop,
@@ -47,27 +48,29 @@ renderer.outputColorSpace = THREE.SRGBColorSpace;
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x000000);
 scene.fog = new THREE.FogExp2(0x000000, 0.032);
+// Özel prosedürel stüdyo softbox yansıma haritası (tüm PBR dokuları, çiy damlaları ve saten kurdele canlanır)
+scene.environment = createStudioEnvironment(renderer);
 
 const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 80);
 camera.position.set(0, 0.45, 5.4);
 
-// ── SİYAH STÜDYO IŞIKLANDIRMASI (Beyaz çiçekler için heykelsi rim-light) ──
-const hemiLight = new THREE.HemisphereLight(0xf6f8ff, 0x161412, 0.72);
+// ── SİYAH STÜDYO IŞIKLANDIRMASI (Damar & kabartma dokularını heykelsi gösteren raking light) ──
+const hemiLight = new THREE.HemisphereLight(0xf6f8ff, 0x161412, 0.62);
 scene.add(hemiLight);
 
-const keyLight = new THREE.DirectionalLight(0xfff5e4, 2.25);
-keyLight.position.set(3.2, 4.6, 4.2);
+const keyLight = new THREE.DirectionalLight(0xfff4e0, 2.35);
+keyLight.position.set(3.4, 4.6, 3.8);
 scene.add(keyLight);
 
-const rimLight = new THREE.DirectionalLight(0xd2e4ff, 1.55);
-rimLight.position.set(-4.0, 2.8, -3.5);
+const rimLight = new THREE.DirectionalLight(0xcbe0ff, 1.85);
+rimLight.position.set(-4.2, 2.9, -3.4);
 scene.add(rimLight);
 
-const warmCoreLight = new THREE.PointLight(0xffdfb0, 1.45, 9, 1.6);
+const warmCoreLight = new THREE.PointLight(0xffdfb0, 1.55, 9, 1.6);
 warmCoreLight.position.set(0.2, 0.85, 1.4);
 scene.add(warmCoreLight);
 
-const underFill = new THREE.PointLight(0xcbd9f0, 0.55, 8, 1.8);
+const underFill = new THREE.PointLight(0xcbd9f0, 0.52, 8, 1.8);
 underFill.position.set(-1.4, -1.6, 2.0);
 scene.add(underFill);
 
@@ -113,7 +116,7 @@ let currentRotX = 0.10;
 let targetZoom = 1.0;
 let currentZoom = 1.0;
 
-// Dokunmatik / Fare sürükleme durumu
+// Dokunmatik / Fare sürükleme & yumuşak paralaks durumu
 let isDragging = false;
 let dragMoved = false;
 let pointerStartX = 0;
@@ -122,6 +125,10 @@ let lastPointerX = 0;
 let lastPointerY = 0;
 let pinchStartDist = 0;
 let pinchStartZoom = 1.0;
+let parallaxX = 0;
+let parallaxY = 0;
+let smoothParallaxX = 0;
+let smoothParallaxY = 0;
 
 // ── YARDIMCI EĞRİLER ──
 function bellWeight(value, center, radius = 0.85) {
@@ -244,6 +251,10 @@ function onPointerDown(e) {
 }
 
 function onPointerMove(e) {
+  if (window.innerWidth > 0 && window.innerHeight > 0) {
+    parallaxX = (e.clientX / window.innerWidth - 0.5) * 2;
+    parallaxY = (e.clientY / window.innerHeight - 0.5) * 2;
+  }
   if (!isDragging) return;
   const dx = e.clientX - lastPointerX;
   const dy = e.clientY - lastPointerY;
@@ -377,18 +388,24 @@ function animate() {
     bouquetPivot.rotation.x = currentRotX + Math.sin(elapsed * 0.8) * 0.025;
   }
 
-  // Kamera hafif nefes & sahneye göre açılan ufuk
+  // Yumuşak paralaks & kamera nefesi + sahneye göre açılan ufuk
+  smoothParallaxX += (parallaxX - smoothParallaxX) * Math.min(1, dt * 2.8);
+  smoothParallaxY += (parallaxY - smoothParallaxY) * Math.min(1, dt * 2.8);
+
   const baseZ = isMobile ? 5.65 : 5.0;
-  const camY = 0.45 + wOcean * 0.45 + (inspectMode ? -0.15 : 0);
+  const camX = Math.sin(elapsed * 0.35) * 0.08 + smoothParallaxX * (inspectMode ? 0.06 : 0.22);
+  const camY = 0.45 + wOcean * 0.45 + (inspectMode ? -0.15 : 0) - smoothParallaxY * (inspectMode ? 0.04 : 0.14);
   const camZ = baseZ - (inspectMode ? 0.85 : 0) + wOcean * 0.6;
-  camera.position.x += (Math.sin(elapsed * 0.35) * 0.08 - camera.position.x) * Math.min(1, dt * 3);
+  camera.position.x += (camX - camera.position.x) * Math.min(1, dt * 3.2);
   camera.position.y += (camY - camera.position.y) * Math.min(1, dt * 3.5);
   camera.position.z += (camZ - camera.position.z) * Math.min(1, dt * 3.5);
   camera.lookAt(0, wOcean > 0.3 ? 0.25 : 0.32, wOcean > 0.3 ? -4.0 : 0);
 
-  // Işık atmosferini aktif sahneye göre yumuşak tonla
-  warmCoreLight.intensity = 1.25 + wBouquet * 0.65 + wMoonSun * 0.4 + Math.sin(elapsed * 1.5) * 0.08;
-  rimLight.intensity = 1.45 + wOcean * 0.8 + wBouquet * 0.35;
+  // Yüzey kabartmalarını (lilyum damarı, Ay krateri, şemsiye pilisi) vurgulayan nazik gezinen ışık
+  keyLight.position.x = 3.2 + Math.sin(elapsed * 0.42) * 0.9 + smoothParallaxX * 0.8;
+  keyLight.position.y = 4.4 + Math.cos(elapsed * 0.35) * 0.45;
+  warmCoreLight.intensity = 1.35 + wBouquet * 0.7 + wMoonSun * 0.45 + Math.sin(elapsed * 1.5) * 0.08;
+  rimLight.intensity = 1.65 + wOcean * 0.8 + wBouquet * 0.4;
 
   // Tüm 3D hikaye sahnelerini güncelle
   starfield.update(dt, elapsed, wOcean + wLittle * 0.6);
