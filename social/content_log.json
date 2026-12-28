@@ -37,12 +37,45 @@
         "ad_draft": "social/2026-12-28/ad_draft.md"
       },
       "publish_status": {
-        "instagram_reel": { "status": "awaiting_confirmation", "account": "@emr.core", "id": null, "url": null },
-        "instagram_story1": { "status": "awaiting_confirmation", "account": "@emr.core", "id": null },
-        "instagram_story2": { "status": "awaiting_confirmation", "account": "@emr.core", "id": null },
-        "facebook_video": { "status": "awaiting_confirmation", "page": "EmrCore", "id": null, "url": null },
-        "facebook_photo": { "status": "awaiting_confirmation", "page": "EmrCore", "id": null, "url": null },
-        "tiktok_buffer": { "status": "skipped_no_connected_channel", "note": "Buffer organizasyonunda (My organization) bağlı TikTok kanalı henüz yok." }
+        "instagram_reel": {
+          "status": "published",
+          "account": "@emr.core",
+          "id": "18363420715170478",
+          "url": "https://www.instagram.com/reel/DhffwkwsZuT/",
+          "published_at": "2026-12-28T12:26:24+0000",
+          "note": "Arka plan müziği + SFX var; konuşma/seslendirme (voiceover) henüz eklenmedi."
+        },
+        "instagram_story1": {
+          "status": "published",
+          "account": "@emr.core",
+          "id": "18149633068594419",
+          "url": "https://www.instagram.com/stories/emr.core/4062104675993733337",
+          "published_at": "2026-12-28T12:24:25+0000"
+        },
+        "instagram_story2": {
+          "status": "published",
+          "account": "@emr.core",
+          "id": "18098985755686183",
+          "url": "https://www.instagram.com/stories/emr.core/4062104724548213828",
+          "published_at": "2026-12-28T12:24:31+0000"
+        },
+        "facebook_video": {
+          "status": "published",
+          "page": "EmrCore",
+          "id": "3085421491835754",
+          "url": "https://www.facebook.com/1504795226049239/videos/3085421491835754/"
+        },
+        "facebook_photo": {
+          "status": "published",
+          "page": "EmrCore",
+          "id": "122111733735576450",
+          "post_id": "1504795226049239_122111733765576450",
+          "url": "https://www.facebook.com/1504795226049239/posts/122111733765576450/"
+        },
+        "tiktok_buffer": {
+          "status": "skipped_no_connected_channel",
+          "note": "Buffer organizasyonunda (My organization) bağlı TikTok kanalı henüz yok."
+        }
       }
     }
   ]
