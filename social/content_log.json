@@ -93,12 +93,37 @@
           "public/stock/stock_crane_lift.mp4",
           "public/stock/stock_sunset_site.mp4"
         ],
-        "cleaned_from_emrcore_com": false
+        "cleaned_from_emrcore_com": true
       },
       "publish_status": {
-        "instagram_reel": { "status": "awaiting_confirmation", "account": "@emr.core", "id": null, "url": null },
-        "facebook_video": { "status": "awaiting_confirmation", "page": "EmrCore", "id": null, "url": null },
-        "tiktok_buffer": { "status": "skipped_no_connected_channel", "note": "Buffer organizasyonunda (My organization) bağlı TikTok kanalı henüz yok." }
+        "instagram_reel": {
+          "status": "published",
+          "account": "@emr.core",
+          "id": "18071656109717316",
+          "url": "https://www.instagram.com/reel/DhfuxUDOfT1/",
+          "published_at": "2026-12-28T14:39:14+0000",
+          "cleaned_from_emrcore_com": true
+        },
+        "instagram_story_video": {
+          "status": "published",
+          "account": "@emr.core",
+          "id": "18079275440780623",
+          "url": "https://www.instagram.com/stories/emr.core/4062171103588259044",
+          "published_at": "2026-12-28T14:40:00+0000",
+          "note": "Instagram Graph API tıklanabilir Link Sticker eklemeyi desteklemiyor; uygulama içi manuel ekleme önerildi.",
+          "cleaned_from_emrcore_com": true
+        },
+        "facebook_video": {
+          "status": "published",
+          "page": "EmrCore",
+          "id": "1495766511937676",
+          "url": "https://www.facebook.com/1504795226049239/videos/1495766511937676/",
+          "cleaned_from_emrcore_com": true
+        },
+        "tiktok_buffer": {
+          "status": "skipped_no_connected_channel",
+          "note": "Buffer organizasyonunda (My organization) bağlı TikTok kanalı henüz yok."
+        }
       }
     }
   ]
